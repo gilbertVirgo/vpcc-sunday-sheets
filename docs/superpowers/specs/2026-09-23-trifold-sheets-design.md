@@ -78,8 +78,8 @@ Two copies is acceptable; no shared package.
   block snapshot. `found:false, songs:[]` when none.
 - `songs?q=` → text search on `songs` (`$text` index exists on title/author/attribution),
   limit 20, `visibility:'shared'` or any (no owner filtering needed). Returns `SheetSong[]`.
-- `notices?date=YYYY-MM-DD` → calendar `events`, `visibility:'public'`, dated Sunday
-  through following Saturday (Europe/London days), plus weekly recurrences whose base date
+- `notices?date=YYYY-MM-DD` → calendar `events`, `visibility:'public'`, dated the Monday after
+  the service through the following Sunday (Europe/London days), plus weekly recurrences whose base date
   is earlier, `endDate` unset or ≥ window start, and window date not in `exceptions`.
   Returns `Notice[] = { title, day: 'Wednesday', time: '7:30pm'|'', location, description }`
   sorted by date/time.
