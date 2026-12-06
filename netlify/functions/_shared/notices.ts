@@ -20,9 +20,9 @@ export function formatTime(t?: number[]): string {
   return `${h % 12 || 12}${mins}${h < 12 ? "am" : "pm"}`;
 }
 
-/** Events on the 7 London days starting `sundayISO`, weekly recurrences expanded. */
+/** Events on the 7 London days after `sundayISO` (Monday to the next Sunday), weekly recurrences expanded. */
 export function selectNotices(events: EventDoc[], sundayISO: string): Notice[] {
-  const days = Array.from({ length: 7 }, (_, i) => addDays(sundayISO, i));
+  const days = Array.from({ length: 7 }, (_, i) => addDays(sundayISO, i + 1));
   const hits: Array<{ day: string; minutes: number; ev: EventDoc }> = [];
 
   for (const ev of events) {

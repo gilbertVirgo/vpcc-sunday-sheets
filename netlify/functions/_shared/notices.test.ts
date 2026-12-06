@@ -3,7 +3,7 @@ import { type EventDoc, formatTime, selectNotices } from "./notices";
 
 const d = (iso: string) => new Date(iso);
 
-// Window: Sunday 20 Sept 2026 (BST) … Saturday 26 Sept. London midnight = 23:00Z the day before.
+// Sheet for Sunday 20 Sept 2026 (BST) → window Monday 21 … Sunday 27 Sept. London midnight = 23:00Z the day before.
 const events: EventDoc[] = [
   { title: "Prayer meeting", date: d("2026-01-07T00:00:00Z"), time: { start: [19, 30] }, visibility: "public", recursWeekly: true, location: "Church hall", description: "Bring a Bible." },
   { title: "Youth club", date: d("2026-01-09T00:00:00Z"), time: { start: [18, 0] }, visibility: "public", recursWeekly: true, recursionDetails: { exceptions: [d("2026-09-24T23:00:00Z")] } },
@@ -18,12 +18,12 @@ const events: EventDoc[] = [
 ];
 
 describe("selectNotices", () => {
-  it("keeps public events in the week, expands weekly recurrences, sorts by day then time", () => {
+  it("keeps public events in the week after the service, expands weekly recurrences, sorts by day then time", () => {
     expect(selectNotices(events, "2026-09-20")).toEqual([
-      { title: "Harvest lunch", day: "Sunday", time: "12pm", location: "Church hall", description: "Bring a dish." },
       { title: "Morning coffee", day: "Wednesday", time: "10am", location: "", description: "" },
       { title: "Prayer meeting", day: "Wednesday", time: "7:30pm", location: "Church hall", description: "Bring a Bible." },
       { title: "Quiz night", day: "Saturday", time: "", location: "", description: "" },
+      { title: "Next Sunday", day: "Sunday", time: "", location: "", description: "" },
     ]);
   });
   it("returns nothing for an empty calendar", () => {
